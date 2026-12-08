@@ -1,23 +1,34 @@
 import pytest
-from main.models import Order
 
 
+@pytest.mark.unit
 @pytest.mark.django_db
-def test_order_default_status_is_new(client_user, product):
-    # Arrange / Act
-    order = Order.objects.create(client=client_user, product=product, quantity=1)
-    # Assert
-    assert order.status == "new"
+class TestProductModel:
+    def test_product_str_returns_name(self, sample_product):
+        assert str(sample_product) == 'Test Car Model'
+
+    def test_product_price_positive(self, sample_product):
+        assert sample_product.price > 0
+
+    def test_product_creation_without_name_fails(self, db):
+        from django.db import IntegrityError
+        from main.models import Product
+        with pytest.raises(IntegrityError):
+            Product.objects.create(price=100)
 
 
-@pytest.mark.parametrize("qty,valid", [
-    (1, True),
-    (10, True),
-    (0, False),
-    (-1, False),
-])
-def test_order_quantity_validation(qty, valid):
-    # Arrange / Act
-    result = qty > 0
-    # Assert
-    assert result is valid
+@pytest.mark.unit
+@pytest.mark.django_db
+class TestOrderModel:
+    def test_order_created_for_client(self, sample_product, user_client):
+        from main.models import Client, Order
+        client_obj, _ = Client.objects.get_or_create(user=user_client)
+        order = Order.objects.create(client=client_obj, product=sample_product)
+        assert order.id is not None
+        assert order.product == sample_product
+
+    def test_order_str_contains_product(self, sample_product, user_client):
+        from main.models import Client, Order
+        client_obj, _ = Client.objects.get_or_create(user=user_client)
+        order = Order.objects.create(client=client_obj, product=sample_product)
+        assert str(sample_product) in str(order)
