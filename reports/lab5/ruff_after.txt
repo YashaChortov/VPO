@@ -1,0 +1,4 @@
+(.venv) PS C:\Users\Yasha\Documents\bsuir\5_sem\СТРweb-пр\repos\IGI_LabWork5_tests> ruff check . --output-format=concise 
+main\models.py:5:31: F811 Redefinition of unused `settings` from line 1: `settings` redefined here
+Found 1 error.
+(.venv) PS C:\Users\Yasha\Documents\bsuir\5_sem\СТРweb-пр\repos\IGI_LabWork5_tests> 

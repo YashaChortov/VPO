@@ -1,0 +1,12 @@
+1) Базовый прогон
+
+locust -f locustfile.py --headless -u 1 -r 1 -t 1m --host=http://127.0.0.1:8000 --csv=reports/lab5/baseline
+
+
+2) Нагрузочный тест
+
+locust -f locustfile.py --headless -u 50 -r 5 -t 5m --host=http://127.0.0.1:8000 --csv=reports/lab5/load
+
+3) Стресс-тест
+
+locust -f locustfile.py --headless -u 200 -r 1 -t 5m --host=http://127.0.0.1:8000 --csv=reports/lab5/stress
