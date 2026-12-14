@@ -47,6 +47,8 @@ locust -f locustfile.py --headless -u 50 -r 5 -t 5m --host=http://127.0.0.1:8000
 locust -f locustfile.py --headless -u 200 -r 1 -t 5m --host=http://127.0.0.1:8000 --csv=reports/lab5/stress
 ```
 
+Таблицы с отчетами лежат в папке reports/lab5
+
 ---
 
 ## 3. Результаты тестирования и анализ
@@ -116,6 +118,8 @@ main\models.py:5:31: F811 Redefinition of unused `settings` from line 1: `settin
 Found 1 error.
 ```
 *После ручного удаления дублирующего импорта повторный запуск `ruff check .` показал `Found 0 errors`.*
+
+Файлы с фрагментами из консоли лежат в папке reports/lab5
 
 ---
 
