@@ -1,0 +1,8 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = ["venv", "migrations", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "DJ"]  # E/F/W — базовые, I — сортировка импортов, DJ — Django-правила
+ignore = ["E501"]  # длинные строки игнорируем (или настройте line-length)
